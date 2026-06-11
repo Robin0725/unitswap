@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UnitSwap — Free Online Unit Converter. Length, Weight, Temperature & More, In Your Browser.</title>
+<meta name="description" content="Free online unit converter: length, weight, temperature, volume, area, speed, data and time. Instant two-way conversion in your browser — no upload, no signup.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f7fb;--panel:#ffffff;--border:#dee4f0;--text:#1a2235;--muted:#69748e;--accent:#7c3aed;--green:#16a34a}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.55}
+header{position:sticky;top:0;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:50}
+.hwrap{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}
+.pill{font-size:12px;font-weight:600;color:var(--accent);background:#f1eafe;border:1px solid #e2d4fb;padding:4px 10px;border-radius:99px}
+.hero{text-align:center;padding:36px 20px 8px;max-width:780px;margin:0 auto}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;letter-spacing:-.5px}
+.hero p{color:var(--muted);margin-top:10px;font-size:16px}
+.wrap{max-width:980px;margin:24px auto;padding:0 16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(20,30,60,.06)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:#fff;cursor:pointer;font-size:14px;color:var(--muted);font-family:inherit;transition:all .15s}
+.tab:hover{border-color:var(--accent);color:var(--accent)}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.convrow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}
+.side label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.side input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;font-size:20px;font-weight:600;color:var(--text);font-family:inherit;background:#fff}
+.side input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.side select{width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--text);font-family:inherit;background:#fff;cursor:pointer}
+.side select:focus{outline:none;border-color:var(--accent)}
+#swapBtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:19px;color:var(--accent);transition:all .15s;margin-bottom:46px}
+#swapBtn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.resline{margin-top:20px;padding:16px;background:#faf8ff;border:1px solid #e8defb;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#resText{font-size:17px;font-weight:600;word-break:break-word}
+#resText b{color:var(--accent)}
+.btn{padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:var(--text);font-family:inherit;transition:all .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#6b2fd6;color:#fff}
+h2{font-size:20px;margin:30px 0 12px}
+.ref{width:100%;border-collapse:collapse;font-size:14px}
+.ref td{padding:9px 12px;border-bottom:1px solid var(--border)}
+.ref tr:last-child td{border-bottom:none}
+.ref td:last-child{text-align:right;color:var(--muted)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;font-size:15px}
+.faq p{color:var(--muted);margin-top:8px;font-size:14px}
+footer{border-top:1px solid var(--border);margin-top:50px;padding:30px 20px 40px;text-align:center}
+.flinks{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;max-width:840px;margin:12px auto 0}
+.flinks a{color:var(--muted);font-size:13px;text-decoration:none}
+.flinks a:hover{color:var(--accent);text-decoration:underline}
+.fnote{color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:640px){
+.convrow{grid-template-columns:1fr}
+#swapBtn{margin:0 auto;transform:rotate(90deg)}
+.tabs{gap:6px}.tab{padding:7px 11px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="hwrap"><a class="logo" href="./">Unit<span>Swap</span></a><span class="pill">100% free · no signup</span></div></header>
+
+<section class="hero">
+<h1>Free Online Unit Converter</h1>
+<p>Convert length, weight, temperature, volume, area, speed, data storage and time — instantly, in both directions, right in your browser.</p>
+</section>
+
+<main class="wrap">
+<div class="card">
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="convrow">
+<div class="side">
+<label for="valA">From</label>
+<input id="valA" type="text" inputmode="decimal" autocomplete="off" value="1">
+<select id="unitA" aria-label="From unit"></select>
+</div>
+<button id="swapBtn" title="Swap units" aria-label="Swap units">&#8644;</button>
+<div class="side">
+<label for="valB">To</label>
+<input id="valB" type="text" inputmode="decimal" autocomplete="off">
+<select id="unitB" aria-label="To unit"></select>
+</div>
+</div>
+<div class="resline">
+<div id="resText">—</div>
+<button class="btn primary" id="copyBtn">Copy result</button>
+</div>
+<h2 id="refTitle">Common conversions</h2>
+<table class="ref"><tbody id="refBody"></tbody></table>
+</div>
+
+<section class="faq" style="margin-top:40px">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I convert inches to centimeters?</summary><p>Pick the Length category, choose Inch on the left and Centimeter on the right, then type your value. 1 inch equals exactly 2.54 cm. The conversion happens instantly as you type.</p></details>
+<details><summary>Is this unit converter free and accurate?</summary><p>Yes. UnitSwap is completely free with no signup. All conversion factors are based on internationally defined values (SI and US customary standards), and results are shown with up to 8 significant digits.</p></details>
+<details><summary>What is the difference between a GB and a GiB?</summary><p>A gigabyte (GB) uses decimal units: 1 GB = 1,000,000,000 bytes. A gibibyte (GiB) uses binary units: 1 GiB = 1,073,741,824 bytes. Storage makers usually advertise GB, while operating systems often report GiB — that is why a "1 TB" drive shows as about 931 GiB.</p></details>
+<details><summary>How do I convert Celsius to Fahrenheit?</summary><p>Multiply by 9/5 and add 32. For example, 20 °C = 68 °F. Pick the Temperature category here and the converter does it for you in both directions, including Kelvin.</p></details>
+<details><summary>Does this converter work offline or upload my data?</summary><p>Everything runs locally in your browser with plain JavaScript. Nothing you type is ever sent to a server, and once the page is loaded it works without an internet connection.</p></details>
+</section>
+</main>
+
+<footer>
+<div style="font-weight:700;font-size:14px">More free tools</div>
+<div class="flinks">
+<a href="https://robin0725.github.io/subkit/" target="_blank">SubKit — fix subtitle timing</a>
+<a href="https://robin0725.github.io/foreverqr/" target="_blank">ForeverQR — permanent QR codes</a>
+<a href="https://robin0725.github.io/fillsign/" target="_blank">FillSign — fill &amp; sign PDFs</a>
+<a href="https://robin0725.github.io/shotgloss/" target="_blank">ShotGloss — polish screenshots</a>
+<a href="https://robin0725.github.io/datediffer/" target="_blank">DateDiffer — date calculator</a>
+<a href="https://robin0725.github.io/agecalc/" target="_blank">AgeCalc — age calculator</a>
+<a href="https://robin0725.github.io/loanlite/" target="_blank">LoanLite — loan calculator</a>
+<a href="https://robin0725.github.io/tipsplit/" target="_blank">TipSplit — tip calculator</a>
+<a href="https://robin0725.github.io/passforge/" target="_blank">PassForge — password generator</a>
+<a href="https://robin0725.github.io/wordcounta/" target="_blank">WordCounta — word counter</a>
+</div>
+<div class="fnote">&copy; 2026 · Runs entirely in your browser. Your files never leave your device.</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+function track(n,d){try{window.PFB&&window.PFB.action(n,d);}catch(e){}}
+
+var CATS={
+length:{label:'Length',units:[
+['Millimeter (mm)',.001],['Centimeter (cm)',.01],['Meter (m)',1],['Kilometer (km)',1000],
+['Inch (in)',.0254],['Foot (ft)',.3048],['Yard (yd)',.9144],['Mile (mi)',1609.344],['Nautical mile (nmi)',1852]
+],defA:2,defB:5,ref:[
+['1 inch','2.54 cm'],['1 foot','30.48 cm'],['1 yard','0.9144 m'],['1 mile','1.609344 km'],
+['1 kilometer','0.62137119 mi'],['1 meter','3.2808399 ft']]},
+weight:{label:'Weight',units:[
+['Milligram (mg)',1e-6],['Gram (g)',.001],['Kilogram (kg)',1],['Metric ton (t)',1000],
+['Ounce (oz)',.028349523125],['Pound (lb)',.45359237],['Stone (st)',6.35029318]
+],defA:2,defB:5,ref:[
+['1 pound','453.59237 g'],['1 ounce','28.349523 g'],['1 kilogram','2.2046226 lb'],
+['1 stone','6.3502932 kg'],['1 metric ton','2204.6226 lb']]},
+temperature:{label:'Temperature',temp:true,units:[
+['Celsius (°C)',function(v){return v;},function(v){return v;}],
+['Fahrenheit (°F)',function(v){return (v-32)*5/9;},function(v){return v*9/5+32;}],
+['Kelvin (K)',function(v){return v-273.15;},function(v){return v+273.15;}]
+],defA:0,defB:1,ref:[
+['0 °C','32 °F'],['100 °C','212 °F'],['37 °C','98.6 °F'],
+['20 °C','68 °F'],['0 K','−273.15 °C']]},
+volume:{label:'Volume',units:[
+['Milliliter (mL)',.001],['Liter (L)',1],['Cubic meter (m³)',1000],
+['Teaspoon (US tsp)',.00492892159375],['Tablespoon (US tbsp)',.01478676478125],
+['Fluid ounce (US fl oz)',.0295735295625],['Cup (US)',.2365882365],['Pint (US pt)',.473176473],
+['Quart (US qt)',.946352946],['Gallon (US gal)',3.785411784],['Cubic inch (in³)',.016387064],['Cubic foot (ft³)',28.316846592]
+],defA:1,defB:9,ref:[
+['1 US gallon','3.7854118 L'],['1 liter','33.814023 fl oz'],['1 US cup','236.58824 mL'],
+['1 tablespoon','14.786765 mL'],['1 cubic foot','28.316847 L']]},
+area:{label:'Area',units:[
+['Square inch (in²)',.00064516],['Square foot (ft²)',.09290304],['Square yard (yd²)',.83612736],
+['Square meter (m²)',1],['Hectare (ha)',1e4],['Acre (ac)',4046.8564224],
+['Square kilometer (km²)',1e6],['Square mile (mi²)',2589988.110336]
+],defA:3,defB:1,ref:[
+['1 acre','4046.8564 m²'],['1 hectare','2.4710538 acres'],['1 sq foot','0.09290304 m²'],
+['1 sq mile','2.5899881 km²'],['1 sq meter','10.763910 ft²']]},
+speed:{label:'Speed',units:[
+['Meters per second (m/s)',1],['Kilometers per hour (km/h)',1/3.6],['Miles per hour (mph)',.44704],
+['Knot (kn)',463/900],['Feet per second (ft/s)',.3048]
+],defA:1,defB:2,ref:[
+['100 km/h','62.137119 mph'],['1 mph','1.609344 km/h'],['1 knot','1.852 km/h'],
+['1 m/s','3.6 km/h'],['60 mph','96.56064 km/h']]},
+data:{label:'Data storage',units:[
+['Bit (b)',.125],['Byte (B)',1],['Kilobyte (KB)',1e3],['Megabyte (MB)',1e6],['Gigabyte (GB)',1e9],['Terabyte (TB)',1e12],
+['Kibibyte (KiB)',1024],['Mebibyte (MiB)',1048576],['Gibibyte (GiB)',1073741824],['Tebibyte (TiB)',1099511627776]
+],defA:4,defB:8,ref:[
+['1 byte','8 bits'],['1 KB','1000 bytes'],['1 KiB','1024 bytes'],
+['1 GB','0.93132257 GiB'],['1 TB','0.90949470 TiB']]},
+time:{label:'Time',units:[
+['Millisecond (ms)',.001],['Second (s)',1],['Minute (min)',60],['Hour (h)',3600],
+['Day (d)',86400],['Week (wk)',604800],['Month (avg)',2629800],['Year (yr)',31557600]
+],defA:4,defB:3,ref:[
+['1 day','86,400 seconds'],['1 week','7 days'],['1 hour','3,600 seconds'],
+['1 month (avg)','30.4375 days'],['1 year','365.25 days']]}
+};
+
+var order=['length','weight','temperature','volume','area','speed','data','time'];
+var cur='length',lastEdited='A',convTimer=null;
+var tabsEl=document.getElementById('tabs'),valA=document.getElementById('valA'),valB=document.getElementById('valB'),
+unitA=document.getElementById('unitA'),unitB=document.getElementById('unitB'),
+resText=document.getElementById('resText'),refBody=document.getElementById('refBody'),refTitle=document.getElementById('refTitle');
+
+order.forEach(function(key){
+var b=document.createElement('button');
+b.className='tab';b.type='button';b.textContent=CATS[key].label;b.dataset.cat=key;b.setAttribute('role','tab');
+b.addEventListener('click',function(){if(cur!==key){setCategory(key);track('category_switch',{cat:key});}});
+tabsEl.appendChild(b);
+});
+
+function fillSelect(sel,units,idx){
+sel.innerHTML='';
+units.forEach(function(u,i){
+var o=document.createElement('option');o.value=i;o.textContent=u[0];sel.appendChild(o);
+});
+sel.value=idx;
+}
+
+function setCategory(key){
+cur=key;
+var c=CATS[key];
+Array.prototype.forEach.call(tabsEl.children,function(t){t.classList.toggle('active',t.dataset.cat===key);});
+fillSelect(unitA,c.units,c.defA);fillSelect(unitB,c.units,c.defB);
+valA.value='1';lastEdited='A';
+refTitle.textContent='Common '+c.label.toLowerCase()+' conversions';
+refBody.innerHTML='';
+c.ref.forEach(function(r){
+var tr=document.createElement('tr'),t1=document.createElement('td'),t2=document.createElement('td');
+t1.textContent=r[0];t2.textContent='= '+r[1];tr.appendChild(t1);tr.appendChild(t2);refBody.appendChild(tr);
+});
+convert(false);
+}
+
+function fmt(n){
+if(!isFinite(n))return'';
+if(n===0)return'0';
+var s=Number(n.toPrecision(8));
+return String(s);
+}
+
+function toBase(v,i){var c=CATS[cur];return c.temp?c.units[i][1](v):v*c.units[i][1];}
+function fromBase(v,i){var c=CATS[cur];return c.temp?c.units[i][2](v):v/c.units[i][1];}
+
+function unitShort(i){
+var n=CATS[cur].units[i][0],m=n.match(/\(([^)]+)\)/);
+return m?m[1]:n;
+}
+
+function convert(fireEvent){
+var src=lastEdited==='A'?valA:valB,dst=lastEdited==='A'?valB:valA;
+var si=lastEdited==='A'?+unitA.value:+unitB.value,di=lastEdited==='A'?+unitB.value:+unitA.value;
+var raw=src.value.trim().replace(/,/g,'');
+if(raw===''||isNaN(+raw)){dst.value='';resText.textContent='—';return;}
+var v=+raw,out=fromBase(toBase(v,si),di);
+dst.value=fmt(out);
+var aV=lastEdited==='A'?raw:dst.value,bV=lastEdited==='A'?dst.value:raw;
+resText.innerHTML='';
+var b1=document.createElement('b');b1.textContent=aV+' '+unitShort(+unitA.value);
+var b2=document.createElement('b');b2.textContent=bV+' '+unitShort(+unitB.value);
+resText.appendChild(b1);resText.appendChild(document.createTextNode(' = '));resText.appendChild(b2);
+if(fireEvent){
+clearTimeout(convTimer);
+convTimer=setTimeout(function(){track('convert',{cat:cur});},700);
+}
+}
+
+valA.addEventListener('input',function(){lastEdited='A';convert(true);});
+valB.addEventListener('input',function(){lastEdited='B';convert(true);});
+unitA.addEventListener('change',function(){convert(true);});
+unitB.addEventListener('change',function(){convert(true);});
+
+document.getElementById('swapBtn').addEventListener('click',function(){
+var t=unitA.value;unitA.value=unitB.value;unitB.value=t;
+var v=valA.value;valA.value=valB.value;valB.value=v;
+lastEdited='A';convert(false);
+track('swap',{cat:cur});
+});
+
+document.getElementById('copyBtn').addEventListener('click',function(){
+var txt=resText.textContent;
+if(!txt||txt==='—')return;
+var done=function(){
+var b=document.getElementById('copyBtn');b.textContent='Copied!';
+setTimeout(function(){b.textContent='Copy result';},1400);
+track('copy',{cat:cur});
+};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done();});}
+else{fallbackCopy(txt);done();}
+});
+function fallbackCopy(t){
+var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';
+document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();
+}
+
+setCategory('length');
+})();
+</script>
+
+<script>
+/* PulseFB v1 — embedded friction & feedback tracker. No backend, no cookies, privacy-friendly.
+   Inline this entire script at the end of <body>, replacing the repo placeholder with "Robin0725/unitswap".
+   Key features:
+   - rage-click detection (3+ clicks in same spot within 800ms = user is stuck there)
+   - dead-click detection (click on non-interactive area that changed nothing)
+   - JS error capture
+   - key-action funnel via PFB.action('name', {...})
+   - events kept in localStorage ring buffer (last 600)
+   - rage click -> gentle nudge bar -> prefilled GitHub issue WITH auto-diagnostics attached
+   - floating "Feedback" button -> same prefilled issue
+   - owner dashboard: open page with ?debug=1 to see per-element click counts, rage hotspots, funnel
+*/
+(function () {
+  var REPO = 'Robin0725/unitswap';
+  var KEY = 'pfb_v1';
+  var MAX = 600;
+  var buf = [];
+  try { buf = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { buf = []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(buf.slice(-MAX))); } catch (e) {} }
+  function log(type, data) {
+    var ev = { t: Date.now(), type: type };
+    if (data) for (var k in data) ev[k] = data[k];
+    buf.push(ev); save();
+  }
+  function sel(el) {
+    if (!el || el === document || el === document.documentElement) return 'page';
+    var s = (el.tagName || '?').toLowerCase();
+    if (el.id) return s + '#' + el.id;
+    if (el.className && typeof el.className === 'string' && el.className.trim())
+      s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.');
+    var txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+    return txt ? s + '"' + txt + '"' : s;
+  }
+
+  log('pageview', { w: innerWidth, h: innerHeight, ref: document.referrer.slice(0, 60) });
+
+  /* clicks + rage + dead */
+  var recent = [];
+  document.addEventListener('click', function (e) {
+    var now = Date.now();
+    var interactive = e.target.closest('button,a,input,select,textarea,label,[role="button"],summary,[contenteditable]');
+    var target = interactive || e.target;
+    log('click', { el: sel(target), x: e.clientX, y: e.clientY });
+
+    recent = recent.filter(function (c) { return now - c.t < 800 && Math.hypot(c.x - e.clientX, c.y - e.clientY) < 30; });
+    recent.push({ t: now, x: e.clientX, y: e.clientY });
+    if (recent.length >= 3) {
+      log('rage', { el: sel(target), x: e.clientX, y: e.clientY, n: recent.length });
+      recent = [];
+      nudge(sel(target));
+    }
+    if (!interactive) {
+      var before = document.body.innerHTML.length;
+      setTimeout(function () {
+        if (Math.abs(document.body.innerHTML.length - before) < 3) log('deadclick', { el: sel(e.target) });
+      }, 600);
+    }
+  }, true);
+
+  window.addEventListener('error', function (e) {
+    log('jserror', { msg: String(e.message || e).slice(0, 140) });
+  });
+
+  /* public API: PFB.action('compress_done', {kb: 120}) */
+  window.PFB = {
+    action: function (name, data) { var d = data || {}; d.name = name; log('action', d); },
+    log: log
+  };
+
+  /* prefilled GitHub issue = feedback channel (works on any device, no backend) */
+  function openIssue(title) {
+    var lines = buf.slice(-25).map(function (e) { return JSON.stringify(e); }).join('\n');
+    var body = 'What were you trying to do?\n\n(write here)\n\n---\nAuto-diagnostics (recent events):\n```\n' + lines + '\n```';
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' +
+      encodeURIComponent('[feedback] ' + title) + '&body=' + encodeURIComponent(body).slice(0, 6000);
+    window.open(url, '_blank');
+  }
+
+  /* rage nudge bar */
+  var nudged = false;
+  function nudge(el) {
+    if (nudged) return; nudged = true;
+    log('nudge_shown', { el: el });
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#1a2235;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:99999;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw';
+    bar.innerHTML = 'Something not working there? <button style="background:#7c3aed;color:#fff;border:0;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px">Tell us</button><button style="background:none;border:0;color:#9aa3b8;cursor:pointer;font-size:13px">Dismiss</button>';
+    var btns = bar.querySelectorAll('button');
+    btns[0].onclick = function () { log('nudge_report', { el: el }); openIssue('Stuck on: ' + el); bar.remove(); };
+    btns[1].onclick = function () { log('nudge_dismiss', { el: el }); bar.remove(); };
+    document.body.appendChild(bar);
+    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 15000);
+  }
+
+  /* floating feedback button */
+  var fb = document.createElement('button');
+  fb.textContent = '💬 Feedback';
+  fb.setAttribute('aria-label', 'Send feedback');
+  fb.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99998;background:#fff;border:1px solid #dee4f0;border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(20,30,60,.12);color:#1a2235';
+  fb.onclick = function () { log('feedback_open', {}); openIssue('User feedback'); };
+  document.body.appendChild(fb);
+
+  /* ?debug=1 owner dashboard */
+  if (/[?&]debug=1/.test(location.search)) {
+    var agg = { pageview: 0, click: {}, rage: {}, deadclick: {}, jserror: {}, action: {} };
+    buf.forEach(function (e) {
+      if (e.type === 'pageview') agg.pageview++;
+      else if (e.type === 'click') agg.click[e.el] = (agg.click[e.el] || 0) + 1;
+      else if (e.type === 'rage') agg.rage[e.el] = (agg.rage[e.el] || 0) + 1;
+      else if (e.type === 'deadclick') agg.deadclick[e.el] = (agg.deadclick[e.el] || 0) + 1;
+      else if (e.type === 'jserror') agg.jserror[e.msg] = (agg.jserror[e.msg] || 0) + 1;
+      else if (e.type === 'action') agg.action[e.name] = (agg.action[e.name] || 0) + 1;
+    });
+    function rows(obj, color) {
+      return Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; }).slice(0, 12)
+        .map(function (k) { return '<tr><td style="padding:3px 8px;color:' + (color || '#1a2235') + '">' + k.replace(/</g, '&lt;') + '</td><td style="padding:3px 8px;text-align:right;font-weight:700">' + obj[k] + '</td></tr>'; }).join('') || '<tr><td style="padding:3px 8px;color:#9aa3b8">none</td></tr>';
+    }
+    var panel = document.createElement('div');
+    panel.style.cssText = 'position:fixed;top:10px;right:10px;width:340px;max-height:86vh;overflow:auto;background:#fff;border:1px solid #dee4f0;border-radius:14px;box-shadow:0 12px 40px rgba(20,30,60,.2);z-index:100000;font-size:12px;padding:14px;color:#1a2235;font-family:ui-monospace,Menlo,monospace';
+    panel.innerHTML =
+      '<div style="font-weight:800;font-size:14px;margin-bottom:8px">PulseFB — this device (' + buf.length + ' events, ' + agg.pageview + ' visits)</div>' +
+      '<div style="font-weight:700;color:#dc2626;margin-top:8px">🔥 Rage clicks (problem spots)</div><table>' + rows(agg.rage, '#dc2626') + '</table>' +
+      '<div style="font-weight:700;color:#d97706;margin-top:8px">💀 Dead clicks</div><table>' + rows(agg.deadclick, '#d97706') + '</table>' +
+      '<div style="font-weight:700;margin-top:8px">🖱 Top clicked</div><table>' + rows(agg.click) + '</table>' +
+      '<div style="font-weight:700;margin-top:8px">⚡ Key actions</div><table>' + rows(agg.action, '#16a34a') + '</table>' +
+      '<div style="font-weight:700;color:#dc2626;margin-top:8px">🐞 JS errors</div><table>' + rows(agg.jserror, '#dc2626') + '</table>' +
+      '<div style="margin-top:10px;display:flex;gap:8px">' +
+      '<button id="pfbExp" style="flex:1;padding:6px;border:1px solid #dee4f0;border-radius:8px;background:#f5f7fb;cursor:pointer">Export JSON</button>' +
+      '<button id="pfbClr" style="flex:1;padding:6px;border:1px solid #dee4f0;border-radius:8px;background:#f5f7fb;cursor:pointer">Clear</button></div>';
+    document.body.appendChild(panel);
+    panel.querySelector('#pfbExp').onclick = function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(buf, null, 1)], { type: 'application/json' }));
+      a.download = 'pulsefb-events.json'; a.click();
+    };
+    panel.querySelector('#pfbClr').onclick = function () { localStorage.removeItem(KEY); location.reload(); };
+  }
+})();
+</script>
+</body>
+</html>
